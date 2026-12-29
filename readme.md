@@ -24,7 +24,7 @@ After save, a programatic navigation to show page > go back will take you to **o
 
 ## Setup
 ```
-npm install "github:idmytro/vue3-router5-back-button#v3.0.0"
+npm install "github:idmytro/vue3-router5-back-button#v3.1.0"
 ```
 
 Install the plugin on your app and pass it the router.
