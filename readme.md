@@ -3,6 +3,8 @@
  [![npm](https://img.shields.io/npm/dt/vue-router-back-button.svg)](https://www.npmjs.com/package/vue-router-back-button)  [![GitHub code size in bytes](https://img.shields.io/github/languages/code-size/MaximVanhove/vue-router-back-button.svg)](https://github.com/MaximVanhove/vue-router-back-button) [![GitHub stars](https://img.shields.io/github/stars/MaximVanhove/vue-router-back-button.svg?style=social&logo=github&label=Stars)](https://github.com/MaximVanhove/vue-router-back-button)
 
 
+> A fork of [vue-router-back-button](https://github.com/MaximVanhove/vue-router-back-button) by Maxim Vanhove, updated for Vue 3 and Vue Router 5 by [Dmytro Tsysar](https://github.com/idmytro).
+
 A simple VueJS package to extend vue-router with a back button.
 
 ## Why? I could just add "history.back()"
@@ -22,7 +24,7 @@ After save, a programatic navigation to show page > go back will take you to **o
 
 ## Setup
 ```
-npm install vue-router-back-button --save
+npm install "github:idmytro/vue3-router5-back-button#v3.0.0"
 ```
 
 Install the plugin on your app and pass it the router.
@@ -136,9 +138,12 @@ export default {
 </script>
 ```
 
-## Author
+## Authors
 
-Maxim Vanhove
+Dmytro Tsysar
+Vue 3 and Vue Router 5 support, [idmytro](https://github.com/idmytro)
+
+Maxim Vanhove (original author)
 Web developer at [Starring Jane](https://starringjane.com)
 
  [![Twitter Follow](https://img.shields.io/twitter/follow/MrMaximVanhove.svg?style=social&logo=twitter&label=Follow)](https://twitter.com/MrMaximVanhove)

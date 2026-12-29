@@ -13,6 +13,9 @@
   },
   "homepage": "https://github.com/MaximVanhove/vue-router-back-button",
   "author": "Maxim Vanhove",
+  "contributors": [
+    "Dmytro Tsysar (https://github.com/idmytro)"
+  ],
   "license": "MIT",
   "devDependencies": {
     "@babel/core": "^7.29.21",
