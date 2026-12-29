@@ -39,41 +39,41 @@ const History = {
     ignoreRoutesWithSameName: false,
 
     /**
+     * Position of the last recorded navigation in the router's history
+     */
+    _position: undefined,
+
+    /**
      * Install global property $routerHistory
      */
-    install (Vue, { router, ignoreRoutesWithSameName } = {}) {
-        History.router = router;
+    install (app, { router, ignoreRoutesWithSameName } = {}) {
+        History.router = router
         History.ignoreRoutesWithSameName = ignoreRoutesWithSameName || false
-        History.registerHistoryEvents()
+        History._position = undefined
 
-        Object.defineProperty(Vue.prototype, '$routerHistory', {
-            get () { return History }
-        })
+        app.config.globalProperties.$routerHistory = History
     },
 
-    registerHistoryEvents () {
-        /**
-         * Track replaceState
-         */
-        var spy = function(original, callback) {
-            return function () {
-                callback.apply(History, arguments)
-                return original.apply(this, arguments)
-            }
-        }
-
-        window.history.replaceState = spy(window.history.replaceState, this.onReplaceState)
-
-        /**
-         * Disable function once registered
-         */
-        History.registerHistoryEvents = function () {}
+    /**
+     * Vue 3 only re-renders components that read reactive state, so reading
+     * the history has to depend on the current route
+     */
+    trackRoute () {
+        return this.router && this.router.currentRoute.value
     },
 
-    onReplaceState () {
-        if (this.router && this.router.currentRoute.fullPath === this.current().path) {
-            this.replaceLastPush()
-        }
+    /**
+     * Check if the navigation that just finished replaced the current entry.
+     * Going back to an entry that was once replaced also has the replaced flag,
+     * but then the position is different.
+     */
+    isReplaceNavigation () {
+        const { position, replaced } = (this.router && this.router.options.history.state) || {}
+        const isReplace = !!replaced && position === this._position
+
+        this._position = position
+
+        return isReplace
     },
 
     /**
@@ -92,6 +92,8 @@ const History = {
      * @return {Array}
      */
     getHistory () {
+        this.trackRoute()
+
         if (!this.useSession) {
             return this._history
         }
@@ -113,6 +115,8 @@ const History = {
      * @return {Array}
      */
     getCurrent () {
+        this.trackRoute()
+
         if (!this.useSession) {
             return this._current
         }
@@ -240,6 +244,18 @@ const History = {
 
         this._history.splice(this._current - 1, 1)
         this._current = this._current - 1
+
+        this.save()
+    },
+
+    /**
+     * Remove the entry the user came from, after going back with a replace
+     */
+    removeReplaced (amount) {
+        this._history = this.getHistory()
+        this._current = this.getCurrent()
+
+        this._history.splice(this._current + amount, 1)
 
         this.save()
     },

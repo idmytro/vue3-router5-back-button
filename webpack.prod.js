@@ -1,5 +1,4 @@
-const merge = require('webpack-merge')
-const UglifyJSPlugin = require('uglifyjs-webpack-plugin')
+const { merge } = require('webpack-merge')
 const common = require('./webpack.common.js')
 
 module.exports = merge(common, {
@@ -8,8 +7,5 @@ module.exports = merge(common, {
         rules: [
             { test: /\.js$/, exclude: /node_modules/, loader: "babel-loader" }
         ],
-    },
-    plugins: [
-        new UglifyJSPlugin()
-    ]
+    }
 })
