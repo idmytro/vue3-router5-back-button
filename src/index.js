@@ -7,13 +7,13 @@ export {
 }
 
 export default {
-    install (Vue, { router, ignoreRoutesWithSameName } = {}) {
+    install (app, { router, ignoreRoutesWithSameName } = {}) {
         if (!router) {
             console.error('VueRouterBackButton: router is required on install')
             return
         }
 
-        Vue.use(routerHistory, { router, ignoreRoutesWithSameName })
+        app.use(routerHistory, { router, ignoreRoutesWithSameName })
         router.afterEach(writeHistory)
     },
 }
